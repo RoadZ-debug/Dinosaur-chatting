@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>成理dinosaur聊天室 - 登录</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0F4C81',
+                        secondary: '#1A3A5F',
+                        dark: '#121212',
+                        card: '#1E1E2E',
+                        accent: '#00A3FF',
+                        success: '#00C48C',
+                        danger: '#FF3B30'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #1A3A5F;
+            font-family: 'Inter', sans-serif;
+        }
+        .glass-effect {
+            background: rgba(30, 30, 46, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center h-screen bg-secondary overflow-hidden relative">
+    
+    <!-- Background Elements -->
+    <div class="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-accent opacity-10 rounded-full filter blur-3xl animate-pulse"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-primary opacity-20 rounded-full filter blur-3xl animate-pulse" style="animation-delay: 2s;"></div>
+    </div>
+
+    <div class="w-full max-w-md z-10 px-4">
+        <div class="glass-effect rounded-2xl shadow-2xl p-8 text-center">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-white mb-2 text-shadow-lg">成理dinosaur聊天室</h1>
+                <p class="text-gray-400 text-sm">连接到局域网聊天服务器</p>
+            </div>
+
+            {% if error %}
+            <div class="bg-danger/20 border border-danger text-danger px-4 py-3 rounded mb-4 text-sm">
+                {{ error }}
+            </div>
+            {% endif %}
+
+            <form action="{{ url_for('login') }}" method="POST" class="space-y-6">
+                <div class="text-left">
+                    <label class="block text-gray-400 text-xs font-bold mb-2 uppercase tracking-wider">昵称</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">
+                            <i class="fas fa-user"></i>
+                        </span>
+                        <input type="text" name="nickname" required class="w-full bg-dark border border-gray-700 text-white rounded-lg py-3 pl-10 pr-4 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors" placeholder="输入你的昵称">
+                    </div>
+                </div>
+
+                <div class="text-left">
+                    <label class="block text-gray-400 text-xs font-bold mb-2 uppercase tracking-wider">密码</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">
+                            <i class="fas fa-lock"></i>
+                        </span>
+                        <input type="password" name="password" required class="w-full bg-dark border border-gray-700 text-white rounded-lg py-3 pl-10 pr-4 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors" placeholder="输入密码 (123456)">
+                    </div>
+                </div>
+
+                <div class="text-left">
+                    <label class="block text-gray-400 text-xs font-bold mb-2 uppercase tracking-wider">服务器</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">
+                            <i class="fas fa-server"></i>
+                        </span>
+                        <select name="server" class="w-full bg-dark border border-gray-700 text-white rounded-lg py-3 pl-10 pr-4 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors appearance-none">
+                            {% for server in config.servers %}
+                                <option value="{{ server.url }}">{{ server.name }} - {{ server.url }}</option>
+                            {% endfor %}
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-500">
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-accent hover:bg-blue-600 text-white font-bold py-3 rounded-lg shadow-lg transform transition hover:scale-105 duration-200">
+                    连接到聊天室 <i class="fas fa-sign-in-alt ml-2"></i>
+                </button>
+            </form>
+        </div>
+        
+        <div class="mt-8 text-center text-gray-500 text-xs">
+            &copy; 2025 成理dinosaur聊天室. All rights reserved.
+        </div>
+    </div>
+
+</body>
+</html>

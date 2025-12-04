@@ -1,0 +1,1082 @@
+<html lang="zh-CN">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   霓虹科技风局域网聊天室
+  </title>
+  <script src="https://res.gemcoder.com/js/reload.js">
+  </script>
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <link href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <script>
+   tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        neon: {
+          pink: '#FF2A6D',
+          blue: '#05D9E8',
+          purple: '#D300C5',
+          green: '#00FF95',
+          yellow: '#FFD166',
+          orange: '#FF6B35'
+        },
+        dark: {
+          900: '#050A15',
+          800: '#0A1121',
+          700: '#121B33',
+          600: '#1E2943',
+          500: '#2D3B60'
+        }
+      },
+      fontFamily: {
+        cyber: ['Orbitron', 'sans-serif'],
+        mono: ['Space Mono', 'monospace']
+      },
+      animation: {
+        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        'glow': 'glow 2s ease-in-out infinite alternate',
+        'float': 'float 6s ease-in-out infinite'
+      },
+      keyframes: {
+        glow: {
+          '0%': {
+            boxShadow: '0 0 5px rgba(5, 217, 232, 0.5), 0 0 10px rgba(5, 217, 232, 0.3)'
+          },
+          '100%': {
+            boxShadow: '0 0 10px rgba(5, 217, 232, 0.8), 0 0 20px rgba(5, 217, 232, 0.5), 0 0 30px rgba(5, 217, 232, 0.3)'
+          }
+        },
+        float: {
+          '0%, 100%': {
+            transform: 'translateY(0)'
+          },
+          '50%': {
+            transform: 'translateY(-10px)'
+          }
+        }
+      }
+    }
+  }
+};
+  </script>
+  <style type="text/tailwindcss">
+   @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow-neon {
+                text-shadow: 0 0 5px currentColor, 0 0 10px currentColor, 0 0 15px currentColor;
+            }
+            .border-gradient {
+                border-image: linear-gradient(to right, theme('colors.neon.blue'), theme('colors.neon.purple')) 1;
+            }
+            .bg-grid {
+                background-size: 20px 20px;
+                background-image: 
+                    linear-gradient(to right, rgba(5, 217, 232, 0.1) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(5, 217, 232, 0.1) 1px, transparent 1px);
+            }
+            .scrollbar-thin {
+                scrollbar-width: thin;
+            }
+            .scrollbar-thin::-webkit-scrollbar {
+                width: 4px;
+            }
+            .scrollbar-thin::-webkit-scrollbar-track {
+                background: theme('colors.dark.800');
+            }
+            .scrollbar-thin::-webkit-scrollbar-thumb {
+                background: theme('colors.neon.blue');
+                border-radius: 2px;
+            }
+            .backdrop-blur-xs {
+                backdrop-filter: blur(2px);
+            }
+        }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+ </head>
+ <body class="bg-dark-900 text-gray-200 font-mono min-h-screen overflow-hidden flex flex-col">
+  <!-- [MODULE] a7d_主内容区域 -->
+  <div class="flex flex-col md:flex-row h-screen overflow-hidden">
+   <!-- [MODULE] b3f_侧边栏 -->
+   <aside class="w-full md:w-64 bg-dark-800 border-r border-dark-600 flex flex-col transition-all duration-300 ease-in-out z-10" id="sidebar">
+    <!-- [MODULE] 5g7_侧边栏:用户信息 -->
+    <div class="p-4 border-b border-dark-600 flex items-center space-x-3">
+     <div class="relative">
+      <img alt="用户头像" class="w-12 h-12 rounded-full object-cover border-2 border-neon-blue animate-glow" src="./api/searchImage?query=cyberpunk avatar with neon blue and purple highlights, digital portrait, futuristic style, glowing elements&amp;width=100&amp;height=100"/>
+      <span class="absolute bottom-0 right-0 w-3 h-3 bg-neon-green rounded-full border-2 border-dark-800">
+      </span>
+     </div>
+     <div>
+      <h3 class="font-cyber font-semibold text-white">
+       霓虹用户
+      </h3>
+      <p class="text-xs text-neon-green flex items-center">
+       <span class="w-2 h-2 bg-neon-green rounded-full mr-1">
+       </span>
+       在线
+      </p>
+     </div>
+    </div>
+    <!-- [/MODULE] 5g7_侧边栏:用户信息 -- 显示当前用户头像、用户名和在线状态 -->
+    <!-- [MODULE] 7h2_侧边栏:菜单导航 -->
+    <nav class="flex-1 overflow-y-auto scrollbar-thin p-2">
+     <div class="mb-6">
+      <p class="text-xs uppercase text-gray-500 px-3 mb-2 font-cyber tracking-wider">
+       主菜单
+      </p>
+      <ul>
+       <li>
+        <a class="flex items-center space-x-3 px-3 py-2 rounded-lg bg-dark-700 text-neon-blue" href="javascript:void(0);">
+         <i class="fas fa-comment-dots w-5 text-center">
+         </i>
+         <span class="font-cyber">
+          消息
+         </span>
+         <span class="ml-auto bg-neon-blue text-dark-900 text-xs px-2 py-0.5 rounded-full">
+          3
+         </span>
+        </a>
+       </li>
+       <li class="mt-1">
+        <a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-gray-400 hover:bg-dark-700 transition-colors" href="javascript:void(0);">
+         <i class="fas fa-user-friends w-5 text-center">
+         </i>
+         <span class="font-cyber">
+          联系人
+         </span>
+        </a>
+       </li>
+       <li class="mt-1">
+        <a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-gray-400 hover:bg-dark-700 transition-colors" href="javascript:void(0);">
+         <i class="fas fa-star w-5 text-center">
+         </i>
+         <span class="font-cyber">
+          收藏
+         </span>
+        </a>
+       </li>
+       <li class="mt-1">
+        <a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-gray-400 hover:bg-dark-700 transition-colors" href="javascript:void(0);">
+         <i class="fas fa-file-alt w-5 text-center">
+         </i>
+         <span class="font-cyber">
+          文件
+         </span>
+        </a>
+       </li>
+      </ul>
+     </div>
+     <div>
+      <p class="text-xs uppercase text-gray-500 px-3 mb-2 font-cyber tracking-wider">
+       聊天室
+      </p>
+      <ul>
+       <li>
+        <a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-gray-400 hover:bg-dark-700 transition-colors" href="javascript:void(0);">
+         <i class="fas fa-users w-5 text-center">
+         </i>
+         <span class="font-cyber">
+          技术讨论组
+         </span>
+        </a>
+       </li>
+       <li class="mt-1">
+        <a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-gray-400 hover:bg-dark-700 transition-colors" href="javascript:void(0);">
+         <i class="fas fa-gamepad w-5 text-center">
+         </i>
+         <span class="font-cyber">
+          游戏玩家
+         </span>
+        </a>
+       </li>
+       <li class="mt-1">
+        <a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-gray-400 hover:bg-dark-700 transition-colors" href="javascript:void(0);">
+         <i class="fas fa-music w-5 text-center">
+         </i>
+         <span class="font-cyber">
+          音乐分享
+         </span>
+        </a>
+       </li>
+      </ul>
+     </div>
+     <div class="mt-6">
+      <p class="text-xs uppercase text-gray-500 px-3 mb-2 font-cyber tracking-wider">
+       在线联系人
+      </p>
+      <ul>
+       <li>
+        <a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-gray-400 hover:bg-dark-700 transition-colors group" href="javascript:void(0);">
+         <div class="relative">
+          <img alt="联系人头像" class="w-8 h-8 rounded-full object-cover group-hover:ring-2 group-hover:ring-neon-green transition-all" src="./api/searchImage?query=cyberpunk male character with neon green accents, digital portrait, futuristic style&amp;width=100&amp;height=100"/>
+          <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-neon-green rounded-full border-2 border-dark-800">
+          </span>
+         </div>
+         <span class="font-cyber">
+          赛博先锋
+         </span>
+        </a>
+       </li>
+       <li class="mt-1">
+        <a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-gray-400 hover:bg-dark-700 transition-colors group" href="javascript:void(0);">
+         <div class="relative">
+          <img alt="联系人头像" class="w-8 h-8 rounded-full object-cover group-hover:ring-2 group-hover:ring-neon-pink transition-all" src="./api/searchImage?query=cyberpunk female character with neon pink accents, digital portrait, futuristic style&amp;width=100&amp;height=100"/>
+          <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-neon-green rounded-full border-2 border-dark-800">
+          </span>
+         </div>
+         <span class="font-cyber">
+          霓虹少女
+         </span>
+        </a>
+       </li>
+       <li class="mt-1">
+        <a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-gray-400 hover:bg-dark-700 transition-colors group" href="javascript:void(0);">
+         <div class="relative">
+          <img alt="联系人头像" class="w-8 h-8 rounded-full object-cover group-hover:ring-2 group-hover:ring-neon-yellow transition-all" src="./api/searchImage?query=cybernetic robot with neon yellow eyes, digital art, futuristic style&amp;width=100&amp;height=100"/>
+          <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-neon-yellow rounded-full border-2 border-dark-800">
+          </span>
+         </div>
+         <span class="font-cyber">
+          机械师
+         </span>
+         <span class="ml-auto text-xs text-gray-500">
+          10m
+         </span>
+        </a>
+       </li>
+       <li class="mt-1">
+        <a class="flex items-center space-x-3 px-3 py-2 rounded-lg text-gray-400 hover:bg-dark-700 transition-colors group" href="javascript:void(0);">
+         <div class="relative">
+          <img alt="联系人头像" class="w-8 h-8 rounded-full object-cover group-hover:ring-2 group-hover:ring-neon-purple transition-all" src="./api/searchImage?query=cyberpunk hacker with neon purple hair, digital portrait, futuristic style&amp;width=100&amp;height=100"/>
+          <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-gray-500 rounded-full border-2 border-dark-800">
+          </span>
+         </div>
+         <span class="font-cyber">
+          黑客
+         </span>
+         <span class="ml-auto text-xs text-gray-500">
+          离线
+         </span>
+        </a>
+       </li>
+      </ul>
+     </div>
+    </nav>
+    <!-- [/MODULE] 7h2_侧边栏:菜单导航 -- 包含主菜单、聊天室列表和在线联系人列表，点击可切换不同聊天会话 -->
+    <!-- [MODULE] 9j5_侧边栏:底部设置 -->
+    <div class="p-3 border-t border-dark-600 space-y-2">
+     <button class="flex items-center space-x-3 w-full px-3 py-2 rounded-lg text-gray-400 hover:bg-dark-700 transition-colors" id="settings-btn">
+      <i class="fas fa-cog w-5 text-center">
+      </i>
+      <span class="font-cyber">
+       设置
+      </span>
+     </button>
+     <button class="flex items-center space-x-3 w-full px-3 py-2 rounded-lg text-neon-pink hover:bg-dark-700 transition-colors" id="logout-btn">
+      <i class="fas fa-sign-out-alt w-5 text-center">
+      </i>
+      <span class="font-cyber">
+       退出聊天室
+      </span>
+     </button>
+    </div>
+    <!-- [/MODULE] 9j5_侧边栏:底部设置 -- 打开设置面板的按钮 -->
+   </aside>
+   <!-- [/MODULE] b3f_侧边栏 -- 包含用户信息、菜单导航和设置选项 -->
+   <!-- [MODULE] d4k_聊天主界面 -->
+   <main class="flex-1 flex flex-col bg-dark-900 relative overflow-hidden">
+    <!-- 背景网格效果 -->
+    <div class="absolute inset-0 bg-grid opacity-30 pointer-events-none">
+    </div>
+    <!-- [MODULE] 2l6_聊天主界面:顶部聊天信息 -->
+    <header class="h-16 border-b border-dark-600 flex items-center justify-between px-4 bg-dark-800/80 backdrop-blur-xs z-10">
+     <div class="flex items-center space-x-3">
+      <button class="md:hidden text-gray-400 hover:text-white" id="sidebar-toggle">
+       <i class="fas fa-bars">
+       </i>
+      </button>
+      <div class="relative">
+       <img alt="聊天室头像" class="w-10 h-10 rounded-full object-cover border border-neon-purple" src="./api/searchImage?query=cyberpunk group of people in neon lit room, futuristic meeting, digital art&amp;width=100&amp;height=100"/>
+      </div>
+      <div class="hidden md:block">
+       <h2 class="font-cyber text-white">
+        技术讨论组
+       </h2>
+       <p class="text-xs text-gray-400">
+        5人在线, 共23名成员
+       </p>
+      </div>
+     </div>
+     <div class="flex items-center space-x-4">
+      <button class="text-gray-400 hover:text-white transition-colors relative">
+       <i class="fas fa-search">
+       </i>
+      </button>
+      <button class="text-gray-400 hover:text-white transition-colors relative">
+       <i class="fas fa-bell">
+       </i>
+       <span class="absolute top-0 right-0 w-2 h-2 bg-neon-pink rounded-full">
+       </span>
+      </button>
+      <button class="text-gray-400 hover:text-white transition-colors">
+       <i class="fas fa-ellipsis-v">
+       </i>
+      </button>
+     </div>
+    </header>
+    <!-- [/MODULE] 2l6_聊天主界面:顶部聊天信息 -- 显示当前聊天组名称、在线人数、搜索按钮、通知按钮和更多选项按钮 -->
+    <!-- [MODULE] 3m7_聊天主界面:聊天消息区域 -->
+    <div class="flex-1 overflow-y-auto scrollbar-thin p-4 space-y-6" id="chat-messages">
+     <!-- 系统消息 -->
+     <div class="text-center">
+      <span class="inline-block bg-dark-700 text-gray-500 text-xs px-3 py-1 rounded-full">
+       今天 14:30
+      </span>
+     </div>
+     <!-- 对方消息 -->
+     <div class="flex items-start space-x-3 max-w-[80%]">
+      <img alt="赛博先锋" class="w-8 h-8 rounded-full object-cover mt-1" src="./api/searchImage?query=cyberpunk male character with neon green accents, digital portrait, futuristic style&amp;width=100&amp;height=100"/>
+      <div>
+       <div class="flex items-center space-x-2 mb-1">
+        <span class="font-cyber text-neon-green text-sm">
+         赛博先锋
+        </span>
+        <span class="text-xs text-gray-500">
+         14:32
+        </span>
+       </div>
+       <div class="bg-dark-800 rounded-lg rounded-tl-none p-3 border border-dark-600">
+        <p>
+         大家好，我刚完成了新的霓虹界面设计，想听听你们的意见。
+        </p>
+       </div>
+      </div>
+     </div>
+     <!-- 对方消息带图片 -->
+     <div class="flex items-start space-x-3 max-w-[80%]">
+      <img alt="赛博先锋" class="w-8 h-8 rounded-full object-cover mt-1" src="./api/searchImage?query=cyberpunk male character with neon green accents, digital portrait, futuristic style&amp;width=100&amp;height=100"/>
+      <div>
+       <div class="flex items-center space-x-2 mb-1">
+        <span class="font-cyber text-neon-green text-sm">
+         赛博先锋
+        </span>
+        <span class="text-xs text-gray-500">
+         14:33
+        </span>
+       </div>
+       <div class="bg-dark-800 rounded-lg rounded-tl-none p-3 border border-dark-600">
+        <p class="mb-2">
+         这是设计稿:
+        </p>
+        <div class="relative rounded overflow-hidden border border-dark-600 group">
+         <img alt="设计稿" class="w-full max-w-xs object-cover" src="./api/searchImage?query=cyberpunk interface design with neon colors, futuristic UI, digital art&amp;width=400&amp;height=300"/>
+         <div class="absolute inset-0 bg-dark-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+          <button class="text-white p-2">
+           <i class="fas fa-search-plus">
+           </i>
+          </button>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+     <!-- 自己的消息 -->
+     <div class="flex items-start justify-end space-x-3 max-w-[80%] ml-auto">
+      <div class="text-right">
+       <div class="flex items-center justify-end space-x-2 mb-1">
+        <span class="text-xs text-gray-500">
+         14:35
+        </span>
+        <span class="font-cyber text-neon-blue text-sm">
+         霓虹用户
+        </span>
+       </div>
+       <div class="bg-dark-700 rounded-lg rounded-tr-none p-3 border border-neon-blue/30">
+        <p>
+         看起来很棒！我喜欢这个霓虹蓝色的渐变效果，非常有科技感。
+        </p>
+       </div>
+       <span class="inline-block text-xs text-gray-500 mt-1">
+        已读
+       </span>
+      </div>
+      <img alt="霓虹用户" class="w-8 h-8 rounded-full object-cover mt-1" src="./api/searchImage?query=cyberpunk avatar with neon blue and purple highlights, digital portrait, futuristic style, glowing elements&amp;width=100&amp;height=100"/>
+     </div>
+     <!-- 对方消息 -->
+     <div class="flex items-start space-x-3 max-w-[80%]">
+      <img alt="霓虹少女" class="w-8 h-8 rounded-full object-cover mt-1" src="./api/searchImage?query=cyberpunk female character with neon pink accents, digital portrait, futuristic style&amp;width=100&amp;height=100"/>
+      <div>
+       <div class="flex items-center space-x-2 mb-1">
+        <span class="font-cyber text-neon-pink text-sm">
+         霓虹少女
+        </span>
+        <span class="text-xs text-gray-500">
+         14:37
+        </span>
+       </div>
+       <div class="bg-dark-800 rounded-lg rounded-tl-none p-3 border border-dark-600">
+        <p>
+         我觉得按钮的交互效果可以再加强一些，比如添加脉冲动画。
+        </p>
+       </div>
+      </div>
+     </div>
+     <!-- 对方消息 -->
+     <div class="flex items-start space-x-3 max-w-[80%]">
+      <img alt="机械师" class="w-8 h-8 rounded-full object-cover mt-1" src="./api/searchImage?query=cybernetic robot with neon yellow eyes, digital art, futuristic style&amp;width=100&amp;height=100"/>
+      <div>
+       <div class="flex items-center space-x-2 mb-1">
+        <span class="font-cyber text-neon-yellow text-sm">
+         机械师
+        </span>
+        <span class="text-xs text-gray-500">
+         14:40
+        </span>
+       </div>
+       <div class="bg-dark-800 rounded-lg rounded-tl-none p-3 border border-dark-600">
+        <p>
+         我同意，另外我们可以考虑添加一些网格背景元素，增强科技感。
+        </p>
+        <div class="mt-2 bg-dark-700 rounded p-2 text-xs border border-dark-600">
+         <pre class="text-gray-400 overflow-x-auto scrollbar-thin">
+        <code>
+        .bg-grid {
+  background-size: 20px 20px;
+  background-image: 
+    linear-gradient(to right, rgba(5, 217, 232, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(5, 217, 232, 0.1) 1px, transparent 1px);
+}
+    </code>
+    </pre>
+        </div>
+       </div>
+      </div>
+     </div>
+     <!-- 自己的消息 -->
+     <div class="flex items-start justify-end space-x-3 max-w-[80%] ml-auto">
+      <div class="text-right">
+       <div class="flex items-center justify-end space-x-2 mb-1">
+        <span class="text-xs text-gray-500">
+         14:42
+        </span>
+        <span class="font-cyber text-neon-blue text-sm">
+         霓虹用户
+        </span>
+       </div>
+       <div class="bg-dark-700 rounded-lg rounded-tr-none p-3 border border-neon-blue/30">
+        <p>
+         好主意！我会把这些建议都整合进去。
+        </p>
+        <p class="mt-1">
+         预计明天可以完成最终版本。
+        </p>
+       </div>
+       <span class="inline-block text-xs text-gray-500 mt-1">
+        已读
+       </span>
+      </div>
+      <img alt="霓虹用户" class="w-8 h-8 rounded-full object-cover mt-1" src="./api/searchImage?query=cyberpunk avatar with neon blue and purple highlights, digital portrait, futuristic style, glowing elements&amp;width=100&amp;height=100"/>
+     </div>
+     <!-- 正在输入提示 -->
+     <div class="flex items-start space-x-3 max-w-[80%]">
+      <img alt="霓虹少女" class="w-8 h-8 rounded-full object-cover mt-1" src="./api/searchImage?query=cyberpunk female character with neon pink accents, digital portrait, futuristic style&amp;width=100&amp;height=100"/>
+      <div class="bg-dark-800 rounded-lg rounded-tl-none p-2 border border-dark-600">
+       <div class="flex space-x-1">
+        <div class="w-2 h-2 bg-neon-pink rounded-full animate-pulse">
+        </div>
+        <div class="w-2 h-2 bg-neon-pink rounded-full animate-pulse" style="animation-delay: 0.2s">
+        </div>
+        <div class="w-2 h-2 bg-neon-pink rounded-full animate-pulse" style="animation-delay: 0.4s">
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+    <!-- [/MODULE] 3m7_聊天主界面:聊天消息区域 -- 显示聊天历史记录，包括文本消息、图片消息和代码片段，支持滚动查看历史消息 -->
+    <!-- [MODULE] 5n9_聊天主界面:消息输入区域 -->
+    <div class="border-t border-dark-600 p-3 bg-dark-800/80 backdrop-blur-xs">
+     <div class="flex items-center space-x-2 mb-2">
+      <button class="text-gray-400 hover:text-neon-blue transition-colors p-2 rounded-full hover:bg-dark-700 relative group" id="emoji-btn">
+       <i class="far fa-smile">
+       </i>
+      </button>
+      <button class="text-gray-400 hover:text-neon-green transition-colors p-2 rounded-full hover:bg-dark-700">
+       <i class="fas fa-image">
+       </i>
+      </button>
+<button class="text-gray-400 hover:text-neon-purple transition-colors p-2 rounded-full hover:bg-dark-700">
+        <i class="fas fa-paperclip">
+        </i>
+      </button>
+      <button class="text-gray-400 hover:text-neon-pink transition-colors p-2 rounded-full hover:bg-dark-700" id="music-btn">
+        <i class="fas fa-music">
+        </i>
+      </button>
+      <button class="text-gray-400 hover:text-neon-orange transition-colors p-2 rounded-full hover:bg-dark-700" id="movie-btn">
+        <i class="fas fa-film">
+        </i>
+      </button>
+      <button class="text-gray-400 hover:text-neon-yellow transition-colors p-2 rounded-full hover:bg-dark-700">
+        <i class="fas fa-code">
+        </i>
+      </button>
+     </div>
+<button class="text-gray-400 hover:text-neon-pink transition-colors p-2 rounded-full hover:bg-dark-700" id="mention-btn">
+      <i class="fas fa-at">
+      </i>
+    </button>
+    <button class="text-gray-400 hover:text-neon-green transition-colors p-2 rounded-full hover:bg-dark-700" id="room-members-btn">
+      <i class="fas fa-users">
+      </i>
+    </button>
+    <button class="text-gray-400 hover:text-neon-orange transition-colors p-2 rounded-full hover:bg-dark-700" id="ai-chat-btn">
+      <i class="fas fa-robot">
+      </i>
+    </button>
+    </div>
+    <div class="flex items-end space-x-3">
+     <div class="flex-1 relative">
+      <textarea class="w-full bg-dark-700 border border-dark-600 rounded-lg px-4 py-2 focus:outline-none focus:border-neon-blue resize-none text-sm scrollbar-thin" id="message-input" placeholder="输入消息..." rows="1">
+        </textarea>
+     </div>
+     <button class="bg-neon-blue hover:bg-neon-blue/80 text-dark-900 p-2 rounded-lg transition-colors flex items-center justify-center" id="send-btn">
+      <i class="fas fa-paper-plane">
+      </i>
+     </button>
+    </div>
+   </main>
+  </div>
+  <!-- [/MODULE] 5n9_聊天主界面:消息输入区域 -- 包含表情、图片、文件、代码和语音输入按钮，以及消息输入框和发送按钮 -->
+  <!-- [/MODULE] d4k_聊天主界面 -- 显示当前选中聊天会话的详细内容，包括聊天消息和消息输入区域 -->
+  <!-- [MODULE] 6p0_移动端底部导航 -->
+  <div class="md:hidden flex items-center justify-around border-t border-dark-600 bg-dark-800 py-2 z-20">
+   <a class="flex flex-col items-center py-1 text-neon-blue" href="javascript:void(0);">
+    <i class="fas fa-comment-dots">
+    </i>
+    <span class="text-xs mt-1 font-cyber">
+     消息
+    </span>
+   </a>
+   <a class="flex flex-col items-center py-1 text-gray-400" href="javascript:void(0);">
+    <i class="fas fa-user-friends">
+    </i>
+    <span class="text-xs mt-1 font-cyber">
+     联系人
+    </span>
+   </a>
+   <a class="flex flex-col items-center py-1 text-gray-400" href="javascript:void(0);">
+    <i class="fas fa-star">
+    </i>
+    <span class="text-xs mt-1 font-cyber">
+     收藏
+    </span>
+   </a>
+   <a class="flex flex-col items-center py-1 text-gray-400" href="javascript:void(0);">
+    <i class="fas fa-cog">
+    </i>
+    <span class="text-xs mt-1 font-cyber">
+     设置
+    </span>
+   </a>
+  </div>
+  <!-- [/MODULE] 6p0_移动端底部导航 -- 移动端显示的底部导航栏，包含消息、联系人、收藏和设置按钮 -->
+  <!-- [/MODULE] a7d_主内容区域 -- 包含侧边栏和聊天主界面，响应式布局适配移动端和桌面端 -->
+  <!-- [MODULE] 8q2_设置面板 -->
+  <div class="fixed inset-0 bg-dark-900/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4" id="settings-panel">
+   <div class="bg-dark-800 border border-dark-600 rounded-xl w-full max-w-md max-h-[90vh] flex flex-col animate-float">
+    <div class="p-4 border-b border-dark-600 flex items-center justify-between">
+     <h3 class="font-cyber text-white text-lg">
+      设置
+     </h3>
+     <button class="text-gray-400 hover:text-white" id="close-settings">
+      <i class="fas fa-times">
+      </i>
+     </button>
+    </div>
+    <div class="flex-1 overflow-y-auto scrollbar-thin p-4 space-y-6">
+     <div>
+      <h4 class="font-cyber text-white mb-3">
+       个人资料
+      </h4>
+      <div class="flex items-center space-x-4">
+       <div class="relative">
+        <img alt="用户头像" class="w-20 h-20 rounded-full object-cover border-2 border-neon-blue" src="./api/searchImage?query=cyberpunk avatar with neon blue and purple highlights, digital portrait, futuristic style, glowing elements&amp;width=100&amp;height=100"/>
+        <button class="absolute bottom-0 right-0 bg-neon-blue text-dark-900 rounded-full p-2">
+         <i class="fas fa-camera text-xs">
+         </i>
+        </button>
+       </div>
+       <div>
+        <div class="mb-2">
+         <label class="block text-xs text-gray-500 mb-1">
+          用户名
+         </label>
+         <input class="bg-dark-700 border border-dark-600 rounded-lg px-3 py-2 text-sm w-full focus:outline-none focus:border-neon-blue" type="text" value="霓虹用户"/>
+        </div>
+        <div>
+         <label class="block text-xs text-gray-500 mb-1">
+          状态消息
+         </label>
+         <input class="bg-dark-700 border border-dark-600 rounded-lg px-3 py-2 text-sm w-full focus:outline-none focus:border-neon-blue" type="text" value="在线 - 专注于设计"/>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div>
+      <h4 class="font-cyber text-white mb-3">
+       聊天设置
+      </h4>
+      <div class="space-y-3">
+       <div class="flex items-center justify-between">
+        <div>
+         <p class="text-sm text-white">
+          通知提醒
+         </p>
+         <p class="text-xs text-gray-500">
+          接收新消息通知
+         </p>
+        </div>
+        <label class="relative inline-flex items-center cursor-pointer">
+         <input checked="" class="sr-only peer" type="checkbox" value=""/>
+         <div class='w-9 h-5 bg-dark-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[""] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-neon-blue'>
+         </div>
+        </label>
+       </div>
+       <div class="flex items-center justify-between">
+        <div>
+         <p class="text-sm text-white">
+          自动播放表情
+         </p>
+         <p class="text-xs text-gray-500">
+          自动播放GIF表情
+         </p>
+        </div>
+        <label class="relative inline-flex items-center cursor-pointer">
+         <input checked="" class="sr-only peer" type="checkbox" value=""/>
+         <div class='w-9 h-5 bg-dark-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[""] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-neon-blue'>
+         </div>
+        </label>
+       </div>
+       <div class="flex items-center justify-between">
+        <div>
+         <p class="text-sm text-white">
+          保存聊天记录
+         </p>
+         <p class="text-xs text-gray-500">
+          本地保存聊天历史
+         </p>
+        </div>
+        <label class="relative inline-flex items-center cursor-pointer">
+         <input class="sr-only peer" type="checkbox" value=""/>
+         <div class='w-9 h-5 bg-dark-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[""] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-neon-blue'>
+         </div>
+        </label>
+       </div>
+      </div>
+     </div>
+     <div>
+      <h4 class="font-cyber text-white mb-3">
+       外观设置
+      </h4>
+      <div class="space-y-3">
+       <div>
+        <p class="text-sm text-white mb-2">
+         主题颜色
+        </p>
+        <div class="flex space-x-3">
+         <button class="w-8 h-8 rounded-full bg-neon-blue border-2 border-white">
+         </button>
+         <button class="w-8 h-8 rounded-full bg-neon-purple border-2 border-transparent">
+         </button>
+         <button class="w-8 h-8 rounded-full bg-neon-green border-2 border-transparent">
+         </button>
+         <button class="w-8 h-8 rounded-full bg-neon-pink border-2 border-transparent">
+         </button>
+         <button class="w-8 h-8 rounded-full bg-neon-yellow border-2 border-transparent">
+         </button>
+        </div>
+       </div>
+       <div>
+        <p class="text-sm text-white mb-2">
+         背景效果
+        </p>
+        <select class="w-full bg-dark-700 border border-dark-600 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-neon-blue">
+         <option>
+          网格背景
+         </option>
+         <option>
+          霓虹线条
+         </option>
+         <option>
+          纯色背景
+         </option>
+         <option>
+          科技纹理
+         </option>
+        </select>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="p-4 border-t border-dark-600 flex space-x-3">
+     <button class="flex-1 py-2 border border-dark-600 rounded-lg text-gray-400 hover:bg-dark-700 transition-colors">
+      取消
+     </button>
+     <button class="flex-1 py-2 bg-neon-blue text-dark-900 rounded-lg hover:bg-neon-blue/80 transition-colors font-cyber">
+      保存设置
+     </button>
+    </div>
+   </div>
+  </div>
+  <!-- [/MODULE] 8q2_设置面板 -->
+  <!-- [MODULE] 7g2_登录界面 -->
+  <div class="fixed inset-0 bg-dark-900 z-50 flex items-center justify-center bg-grid" id="login-page">
+   <div class="w-full max-w-md p-6 md:p-8 bg-dark-800 border border-neon-blue/30 rounded-xl animate-glow">
+    <div class="text-center mb-8">
+     <h1 class="text-3xl font-cyber text-white text-shadow-neon text-neon-blue mb-2">
+      霓虹聊天室
+     </h1>
+     <p class="text-gray-400">
+      连接到局域网聊天服务器
+     </p>
+    </div>
+    <form class="space-y-5" id="login-form">
+     <div>
+      <label class="block text-sm font-cyber text-gray-400 mb-1">
+       昵称
+      </label>
+      <div class="relative">
+       <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">
+        <i class="fas fa-user">
+        </i>
+       </span>
+       <input class="w-full pl-10 pr-4 py-3 bg-dark-700 border border-dark-600 rounded-lg focus:outline-none focus:border-neon-blue text-white" id="nickname" placeholder="输入你的昵称" required="" type="text"/>
+      </div>
+     </div>
+     <div>
+      <label class="block text-sm font-cyber text-gray-400 mb-1">
+       密码
+      </label>
+      <div class="relative">
+       <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">
+        <i class="fas fa-lock">
+        </i>
+       </span>
+       <input class="w-full pl-10 pr-4 py-3 bg-dark-700 border border-dark-600 rounded-lg focus:outline-none focus:border-neon-blue text-white" id="password" placeholder="输入密码" required="" type="password"/>
+      </div>
+     </div>
+     <div>
+      <label class="block text-sm font-cyber text-gray-400 mb-1">
+       服务器
+      </label>
+      <div class="relative">
+       <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">
+        <i class="fas fa-server">
+        </i>
+       </span>
+       <select class="w-full pl-10 pr-10 py-3 bg-dark-700 border border-dark-600 rounded-lg focus:outline-none focus:border-neon-blue text-white appearance-none" id="server-select">
+        <option value="server1">
+         主服务器 - 本地局域网
+        </option>
+        <option value="server2">
+         备用服务器 - 本地局域网
+        </option>
+        <option value="server3">
+         测试服务器 - 本地局域网
+        </option>
+       </select>
+       <span class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-500 pointer-events-none">
+        <i class="fas fa-chevron-down">
+        </i>
+       </span>
+      </div>
+     </div>
+     <button class="w-full py-3 bg-neon-blue hover:bg-neon-blue/80 text-white font-cyber rounded-lg transition-colors flex items-center justify-center space-x-2" type="submit">
+      <span>
+       连接到聊天室
+      </span>
+      <i class="fas fa-sign-in-alt">
+      </i>
+     </button>
+    </form>
+   </div>
+  </div>
+  <!-- [/MODULE] 7g2_登录界面 -- 包含昵称输入、密码输入、服务器选择和登录按钮 -->
+ </body>
+ <!-- [JSMOD] 8r3_聊天功能 -->
+ <script id="chat-script">
+  document.addEventListener('DOMContentLoaded', function () {
+  // 消息输入框自动调整高度
+  var messageInput = document.getElementById('message-input');
+  messageInput.addEventListener('input', function () {
+    messageInput.style.height = 'auto';
+    var newHeight = Math.min(messageInput.scrollHeight, 120); // 限制最大高度
+    messageInput.style.height = newHeight + 'px';
+  });
+  // 发送消息功能
+  var sendBtn = document.getElementById('send-btn');
+  var chatMessages = document.getElementById('chat-messages');
+  function sendMessage() {
+    var message = messageInput.value.trim();
+    if (!message) return;
+
+    // 创建新消息元素
+    var messageHTML = "<div class=\"flex items-start justify-end space-x-3 max-w-[80%] ml-auto\">\n                <div class=\"text-right\">\n                    <div class=\"flex items-center justify-end space-x-2 mb-1\">\n                        <span class=\"text-xs text-gray-500\">".concat(new Date().getHours(), ":").concat(String(new Date().getMinutes()).padStart(2, '0'), "</span>\n                        <span class=\"font-cyber text-neon-blue text-sm\">\u9713\u8679\u7528\u6237</span>\n                    </div>\n                    <div class=\"bg-dark-700 rounded-lg rounded-tr-none p-3 border border-neon-blue/30\">\n                        <p>").concat(message, "</p>\n                    </div>\n                    <span class=\"inline-block text-xs text-gray-500 mt-1\">\u53D1\u9001\u4E2D...</span>\n                </div>\n                <img src=\"https://design.gemcoder.com/staticResource/echoAiSystemImages/6d82e7db624c74124ebba9ad68acde1c.png\" alt=\"\u9713\u8679\u7528\u6237\" class=\"w-8 h-8 rounded-full object-cover mt-1\">\n            </div>");
+
+    // 添加到消息列表
+    chatMessages.insertAdjacentHTML('beforeend', messageHTML);
+
+    // 清空输入框并重置高度
+    messageInput.value = '';
+    messageInput.style.height = 'auto';
+
+    // 滚动到底部
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    // 模拟发送成功
+    setTimeout(function () {
+      var statusElement = chatMessages.lastElementChild.querySelector('.text-gray-500');
+      if (statusElement) {
+        statusElement.textContent = '已发送';
+      }
+    }, 1000);
+  }
+
+  // 点击发送按钮发送消息
+  sendBtn.addEventListener('click', sendMessage);
+
+  // 按Enter键发送消息，Shift+Enter换行
+  messageInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+    }
+  });
+  // 侧边栏切换（移动端）
+  var sidebarToggle = document.getElementById('sidebar-toggle');
+  var sidebar = document.getElementById('sidebar');
+  if (sidebarToggle) {
+    sidebarToggle.addEventListener('click', function () {
+      sidebar.classList.toggle('-translate-x-full');
+    });
+  }
+  // 设置面板切换
+  var settingsBtn = document.getElementById('settings-btn');
+  var settingsPanel = document.getElementById('settings-panel');
+  var closeSettings = document.getElementById('close-settings');
+  if (settingsBtn && settingsPanel && closeSettings) {
+    settingsBtn.addEventListener('click', function () {
+      settingsPanel.classList.remove('hidden');
+      settingsPanel.classList.add('flex');
+    });
+    closeSettings.addEventListener('click', function () {
+      settingsPanel.classList.add('hidden');
+      settingsPanel.classList.remove('flex');
+    });
+
+    // 点击面板外部关闭
+    settingsPanel.addEventListener('click', function (e) {
+      if (e.target === settingsPanel) {
+        settingsPanel.classList.add('hidden');
+        settingsPanel.classList.remove('flex');
+      }
+    });
+  }
+  // 初始滚动到底部
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+});
+ </script>
+ <!-- [/JSMOD] 8r3_聊天功能 -- 实现消息发送、输入框自动调整高度、侧边栏切换和设置面板显示隐藏等功能 -->
+ <!-- [JSMOD] 9t5_扩展消息功能 -->
+ <script id="extended-message-script">
+  document.addEventListener('DOMContentLoaded', function () {
+  // 表情选择器功能
+  var emojiBtn = document.getElementById('emoji-btn');
+  var messageInput = document.getElementById('message-input');
+
+  // 创建表情面板
+  var emojiPanel = document.createElement('div');
+  emojiPanel.id = 'emoji-panel';
+  emojiPanel.className = 'absolute bottom-full left-0 mb-2 w-64 bg-dark-800 border border-dark-600 rounded-lg p-3 hidden z-10';
+  emojiPanel.innerHTML = "<div class=\"grid grid-cols-8 gap-2\">\n        <span class=\"emoji-item text-xl cursor-pointer\">\uD83D\uDE00</span>\n        <span class=\"emoji-item text-xl cursor-pointer\">\uD83D\uDE02</span>\n        <span class=\"emoji-item text-xl cursor-pointer\">\uD83D\uDE0D</span>\n        <span class=\"emoji-item text-xl cursor-pointer\">\uD83D\uDE0E</span>\n        <span class=\"emoji-item text-xl cursor-pointer\">\uD83D\uDE2D</span>\n        <span class=\"emoji-item text-xl cursor-pointer\">\uD83D\uDC4D</span>\n        <span class=\"emoji-item text-xl cursor-pointer\">\u2764\uFE0F</span>\n        <span class=\"emoji-item text-xl cursor-pointer\">\uD83D\uDD25</span>\n        <span class=\"emoji-item text-xl cursor-pointer\">\uD83C\uDF89</span>\n        <span class=\"emoji-item text-xl cursor-pointer\">\uD83E\uDD14</span>\n        <span class=\"emoji-item text-xl cursor-pointer\">\uD83E\uDD2F</span>\n        <span class=\"emoji-item text-xl cursor-pointer\">\uD83E\uDD73</span>\n        <span class=\"emoji-item text-xl cursor-pointer\">\uD83E\uDD29</span>\n        <span class=\"emoji-item text-xl cursor-pointer\">\uD83E\uDD22</span>\n        <span class=\"emoji-item text-xl cursor-pointer\">\uD83E\uDD2E</span>\n        <span class=\"emoji-item text-xl cursor-pointer\">\uD83E\uDD21</span>\n      </div>";
+  emojiBtn.appendChild(emojiPanel);
+
+  // 表情按钮点击事件
+  emojiBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    emojiPanel.classList.toggle('hidden');
+  });
+
+  // 点击表情插入到输入框
+  emojiPanel.querySelectorAll('.emoji-item').forEach(function (item) {
+    item.addEventListener('click', function () {
+      var cursorPos = messageInput.selectionStart;
+      var textBefore = messageInput.value.substring(0, cursorPos);
+      var textAfter = messageInput.value.substring(cursorPos);
+      messageInput.value = textBefore + item.textContent + textAfter;
+      messageInput.focus();
+      messageInput.selectionStart = cursorPos + 1;
+      messageInput.selectionEnd = cursorPos + 1;
+      // 触发input事件以调整高度
+      messageInput.dispatchEvent(new Event('input'));
+    });
+  });
+
+  // @提及功能
+  var mentionBtn = document.getElementById('mention-btn');
+
+  // 创建@用户面板
+  var mentionPanel = document.createElement('div');
+  mentionPanel.id = 'mention-panel';
+  mentionPanel.className = 'absolute bottom-full right-10 mb-2 w-48 bg-dark-800 border border-dark-600 rounded-lg p-2 hidden z-10';
+  mentionPanel.innerHTML = "<div class=\"text-xs text-gray-400 mb-1 px-2\">\u5728\u7EBF\u6210\u5458</div>\n      <div class=\"mention-user cursor-pointer px-2 py-1 rounded hover:bg-dark-700 flex items-center\">\n        <img src=\"./api/searchImage?query=cyberpunk avatar, neon red, digital portrait&width=20&height=20\" class=\"w-5 h-5 rounded-full mr-2\">\n        <span>@\u9713\u8679\u9A91\u58EB</span>\n      </div>\n      <div class=\"mention-user cursor-pointer px-2 py-1 rounded hover:bg-dark-700 flex items-center\">\n        <img src=\"./api/searchImage?query=cyberpunk avatar, neon green, digital portrait&width=20&height=20\" class=\"w-5 h-5 rounded-full mr-2\">\n        <span>@\u91CF\u5B50\u5E7D\u7075</span>\n      </div>\n      <div class=\"mention-user cursor-pointer px-2 py-1 rounded hover:bg-dark-700 flex items-center\">\n        <img src=\"./api/searchImage?query=cyberpunk avatar, neon purple, digital portrait&width=20&height=20\" class=\"w-5 h-5 rounded-full mr-2\">\n        <span>@\u8D5B\u535A\u6E38\u4FA0</span>\n      </div>";
+  mentionBtn.appendChild(mentionPanel);
+
+  // @按钮点击事件
+  mentionBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    mentionPanel.classList.toggle('hidden');
+  });
+
+  // 点击@用户插入到输入框
+  mentionPanel.querySelectorAll('.mention-user').forEach(function (user) {
+    user.addEventListener('click', function () {
+      var userName = user.querySelector('span').textContent;
+      var cursorPos = messageInput.selectionStart;
+      var textBefore = messageInput.value.substring(0, cursorPos);
+      var textAfter = messageInput.value.substring(cursorPos);
+      messageInput.value = textBefore + userName + "" + textAfter;
+      messageInput.focus();
+      messageInput.selectionStart = cursorPos + userName.length + 1;
+      messageInput.selectionEnd = cursorPos + userName.length + 1;
+      mentionPanel.classList.add('hidden');
+      messageInput.dispatchEvent(new Event('input'));
+    });
+  });
+
+  // 音乐分享功能
+  var musicBtn = document.getElementById('music-btn');
+
+  // 创建音乐分享弹窗
+  var musicModal = document.createElement('div');
+  musicModal.id = 'music-modal';
+  musicModal.className = 'fixed inset-0 bg-dark-900/80 flex items-center justify-center z-50 hidden';
+  musicModal.innerHTML = "<div class=\"bg-dark-800 border border-neon-purple rounded-lg w-full max-w-md p-5 animate-glow\">\n        <div class=\"flex justify-between items-center mb-4\">\n          <h3 class=\"text-neon-purple font-cyber text-lg\">\u5206\u4EAB\u97F3\u4E50</h3>\n          <button id=\"close-music-modal\" class=\"text-gray-400 hover:text-white\">\n            <i class=\"fas fa-times\"></i>\n          </button>\n        </div>\n        <div class=\"space-y-4\">\n          <div>\n            <label class=\"block text-sm text-gray-400 mb-1\">\u97F3\u4E50\u94FE\u63A5</label>\n            <input type=\"text\" id=\"music-url\" class=\"w-full bg-dark-700 border border-dark-600 rounded px-3 py-2 focus:outline-none focus:border-neon-purple text-sm\" placeholder=\"\u8F93\u5165Spotify/\u7F51\u6613\u4E91\u97F3\u4E50\u94FE\u63A5\">\n          </div>\n          <div>\n            <label class=\"block text-sm text-gray-400 mb-1\">\u9644\u52A0\u6D88\u606F</label>\n            <input type=\"text\" id=\"music-message\" class=\"w-full bg-dark-700 border border-dark-600 rounded px-3 py-2 focus:outline-none focus:border-neon-purple text-sm\" placeholder=\"\u6DFB\u52A0\u4F60\u7684\u611F\u53D7...\">\n          </div>\n          <button id=\"send-music-btn\" class=\"w-full bg-neon-purple hover:bg-neon-purple/80 text-white py-2 rounded font-cyber transition-colors\">\n            \u5206\u4EAB\u97F3\u4E50\n          </button>\n        </div>\n      </div>";
+  document.body.appendChild(musicModal);
+
+  // 音乐按钮点击事件
+  musicBtn.addEventListener('click', function () {
+    musicModal.classList.remove('hidden');
+  });
+
+  // 关闭音乐弹窗
+  document.getElementById('close-music-modal').addEventListener('click', function () {
+    musicModal.classList.add('hidden');
+  });
+
+  // 发送音乐
+  document.getElementById('send-music-btn').addEventListener('click', function () {
+    var musicUrl = document.getElementById('music-url').value.trim();
+    var musicMessage = document.getElementById('music-message').value.trim();
+    if (musicUrl) {
+      // 在实际应用中这里应该验证URL格式
+      var fullMessage = musicMessage ? "".concat(musicMessage, "").concat(musicUrl) : musicUrl;
+      messageInput.value = fullMessage;
+      musicModal.classList.add('hidden');
+      // 清空输入框
+      document.getElementById('music-url').value = '';
+      document.getElementById('music-message').value = '';
+      // 聚焦到消息输入框
+      messageInput.focus();
+      messageInput.dispatchEvent(new Event('input'));
+    }
+  });
+
+  // 点击页面其他地方关闭面板
+  document.addEventListener('click', function () {
+    emojiPanel.classList.add('hidden');
+    mentionPanel.classList.add('hidden');
+  });
+
+  // 阻止面板内部点击事件冒泡
+  [emojiPanel, mentionPanel].forEach(function (panel) {
+    panel.addEventListener('click', function (e) {
+      e.stopPropagation();
+    });
+  });
+});
+ </script>
+ <!-- [/JSMOD] 9t5_扩展消息功能 -- 实现表情选择、@用户提及和音乐分享功能 -->
+ <!-- [JSMOD] 2k9_登录功能 -->
+ <script id="login-script">
+  document.addEventListener('DOMContentLoaded', function () {
+  // 获取页面元素
+  var loginPage = document.getElementById('login-page');
+  var mainContent = document.querySelector('.flex.flex-col.md\\:flex-row.h-screen.overflow-hidden');
+  var loginForm = document.getElementById('login-form');
+  var logoutBtn = document.getElementById('logout-btn');
+
+  // 检查是否已登录
+  var isLoggedIn = localStorage.getItem('chatLoggedIn') === 'true';
+
+  // 初始显示登录页或聊天室
+  if (isLoggedIn) {
+    loginPage.classList.add('hidden');
+    mainContent.classList.remove('hidden');
+  } else {
+    loginPage.classList.remove('hidden');
+    mainContent.classList.add('hidden');
+  }
+
+  // 登录表单提交
+  if (loginForm) {
+    loginForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var nickname = document.getElementById('nickname').value;
+      var server = document.getElementById('server-select').value;
+      if (nickname.trim()) {
+        // 保存登录状态
+        localStorage.setItem('chatLoggedIn', 'true');
+        localStorage.setItem('chatNickname', nickname);
+        localStorage.setItem('chatServer', server);
+
+        // 切换到聊天室
+        loginPage.classList.add('hidden');
+        mainContent.classList.remove('hidden');
+
+        // 更新用户信息显示
+        var userElements = document.querySelectorAll('.user-nickname');
+        userElements.forEach(function (el) {
+          el.textContent = nickname;
+        });
+      }
+    });
+  }
+
+  // 退出登录
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', function () {
+      // 清除登录状态
+      localStorage.removeItem('chatLoggedIn');
+      localStorage.removeItem('chatNickname');
+      localStorage.removeItem('chatServer');
+
+      // 切换到登录页
+      loginPage.classList.remove('hidden');
+      mainContent.classList.add('hidden');
+
+      // 重置表单
+      if (loginForm) {
+        loginForm.reset();
+      }
+    });
+  }
+});
+ </script>
+ <!-- [/JSMOD] 2k9_登录功能 -- 实现登录状态管理、页面切换和退出登录功能 -->
+</html>

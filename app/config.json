@@ -1,0 +1,12 @@
+{
+  "servers": [
+    {
+      "name": "本地服务器",
+      "url": "http://127.0.0.1:8000"
+    },
+    {
+      "name": "公共服务器",
+      "url": "http://jnhzce99dpd0.ngrok.xiaomiqiu123.top"
+    }
+  ]
+}
